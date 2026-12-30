@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/domain/models/empathy_reaction.dart';
 import '../../daily_prompt/presentation/daily_prompt_controller.dart';
+import '../../journal/presentation/journal_controller.dart';
 import '../data/empathy_wall_repository.dart';
 import '../domain/empathy_wall_state.dart';
 import '../domain/wall_post.dart';
@@ -14,10 +15,11 @@ final empathyWallControllerProvider =
 class EmpathyWallController extends Notifier<EmpathyWallState> {
   @override
   EmpathyWallState build() {
-    // Reaktif terhadap submission baru dari Daily Prompt
+    // Reaktif terhadap submission baru dari Daily Prompt & perubahan privasi/hapus di Journal
     ref.watch(
       dailyPromptControllerProvider.select((s) => s.todayReflection?.id),
     );
+    ref.watch(journalControllerProvider.select((s) => s.reflections));
     final repo = ref.watch(empathyWallRepositoryProvider);
     return EmpathyWallState(
       selectedTopic: 'Semua',

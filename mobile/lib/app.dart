@@ -7,7 +7,7 @@ import 'features/daily_prompt/presentation/daily_prompt_controller.dart';
 import 'features/daily_prompt/presentation/daily_prompt_screen.dart';
 import 'features/empathy_wall/presentation/empathy_wall_screen.dart';
 import 'features/garden/presentation/garden_screen.dart';
-import 'features/journal/presentation/journal_placeholder.dart';
+import 'features/journal/presentation/journal_screen.dart';
 import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'features/onboarding/presentation/splash_screen.dart';
 
@@ -113,7 +113,9 @@ class _AppShellState extends ConsumerState<AppShell> {
                 _goToTab(0);
               },
             ),
-            const JournalPlaceholder(),
+            JournalScreen(
+              onWriteReflectionTap: () => _goToTab(0),
+            ),
           ],
         ),
         // Sembunyikan BottomNav saat soft keyboard terbuka agar Sticky Keyboard Bar lega
