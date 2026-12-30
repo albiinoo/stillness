@@ -1,0 +1,21 @@
+{
+  "name": "stillness-backend",
+  "version": "1.0.0",
+  "description": "Modular Monolith REST API for Stillness (Anonymous Auth, 30 Daily Prompts, Private/Wall Isolation, Moderation, Gentle Streak Garden, Report Auto-Hide >= 3, Crisis Resources)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
