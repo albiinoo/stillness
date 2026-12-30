@@ -1,0 +1,111 @@
+# ==============================================================================
+# Stillness Monorepo .gitignore (Flutter / Dart / Android / iOS / Backend / IDE)
+# ==============================================================================
+
+# --- Miscellaneous & OS ---
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# --- Environment & Secrets (NEVER commit secrets!) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+serviceAccountKey.json
+# Uncomment baris di bawah jika config Firebase mengandung secret proyek privat:
+# mobile/android/app/google-services.json
+# mobile/ios/Runner/GoogleService-Info.plist
+
+# --- IDE & Editors ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.iml
+*.ipr
+*.iws
+
+# --- Flutter & Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/build/
+**/doc/api/
+**/*.g.dart
+**/*.freezed.dart
+coverage/
+test/.test_coverage.dart
+
+# Android (Flutter)
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/.gradle/
+mobile/android/captures/
+mobile/android/gradlew
+mobile/android/gradlew.bat
+mobile/android/local.properties
+mobile/android/**/GeneratedPluginRegistrant.java
+mobile/android/**/GeneratedPluginRegistrant.kt
+
+# iOS & macOS (Flutter)
+mobile/ios/Flutter/.last_build_id
+mobile/ios/Flutter/App.framework
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/app.flx
+mobile/ios/Flutter/app.zip
+mobile/ios/Flutter/flutter_assets/
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/ServiceDefinitions.json
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/DerivedData/
+mobile/ios/*.mode1v3
+mobile/ios/*.mode2v3
+mobile/ios/*.moved-aside
+mobile/ios/*.pbxuser
+mobile/ios/*.perspectivev3
+mobile/ios/**/*sync/
+mobile/ios/.sconsign.dblite
+mobile/ios/.tags*
+mobile/ios/.vagrant/
+mobile/ios/DerivedData/
+mobile/ios/Icon?
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/profile
+mobile/ios/xcuserdata/
+mobile/ios/.generated/
+mobile/ios/Flutter/flutter_assets/
+
+# --- Backend (Node.js / Python / Go / Laravel) ---
+backend/node_modules/
+backend/dist/
+backend/build/
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+backend/vendor/
+backend/*.sqlite
+backend/*.db
