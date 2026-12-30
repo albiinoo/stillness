@@ -1,0 +1,40 @@
+{
+  "version": "2026.12",
+  "disclaimer": "Stillness adalah aplikasi refleksi harian dan dukungan empati ringan, bukan layanan medis, diagnosis, atau pengganti psikolog/psikiater. Jika kamu berada dalam situasi darurat, segera hubungi layanan profesional di bawah ini.",
+  "grounding_steps": [
+    "5 hal yang bisa kamu lihat di sekitarmu saat ini",
+    "4 benda yang bisa kamu sentuh dan rasakan teksturnya",
+    "3 suara lembut yang bisa kamu dengar di sekitar",
+    "2 aroma yang bisa kamu cium atau bayangkan",
+    "1 napas pelan: tarik 4 detik, tahan 2 detik, hembuskan 6 detik"
+  ],
+  "resources": [
+    {
+      "id": "id-112",
+      "title": "Layanan Darurat Nasional 112 / 119",
+      "category": "emergency",
+      "contact_type": "phone",
+      "contact_value": "112",
+      "action_label": "Hubungi",
+      "description": "Bebas pulsa 24 jam untuk situasi gawat darurat di Indonesia."
+    },
+    {
+      "id": "id-kemenkes",
+      "title": "Kesehatan Mental Kemenkes / Puskesmas",
+      "category": "hotline",
+      "contact_type": "web",
+      "contact_value": "https://ayosehat.kemkes.go.id",
+      "action_label": "Info",
+      "description": "Informasi rujukan konseling psikolog di Puskesmas & RSUD terdekat."
+    },
+    {
+      "id": "id-itl",
+      "title": "Into The Light Indonesia",
+      "category": "directory",
+      "contact_type": "web",
+      "contact_value": "https://www.intothelightid.org/tentang-bunuh-diri/layanan-konseling/",
+      "action_label": "Buka",
+      "description": "Direktori terverifikasi layanan konseling kesehatan mental di Indonesia."
+    }
+  ]
+}
