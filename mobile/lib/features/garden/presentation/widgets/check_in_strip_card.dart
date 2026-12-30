@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 
 /// Strip 7-day check-in (S M T W T F S) dengan ikon centang biru lembut.
 class CheckInStripCard extends StatelessWidget {

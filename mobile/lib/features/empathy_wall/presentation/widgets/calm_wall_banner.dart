@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_colors.dart';
 
 /// Banner botani biru lembut untuk Wall of Empathy ("Kita tumbuh pelan-pelan bersama.")
 /// menggunakan CustomPainter agar ringan dan 100% offline tanpa aset raster.

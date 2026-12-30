@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/stillness_button.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/stillness_button.dart';
 
 /// Bottom sheet panduan cara merawat Mindfulness Garden (Gentle Streak).
 Future<void> showGardenCareSheet(BuildContext context) {

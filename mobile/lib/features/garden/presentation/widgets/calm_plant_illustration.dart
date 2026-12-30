@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/domain/models/garden_state.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../../core/domain/models/garden_state.dart';
+import '../../../../core/theme/app_colors.dart';
 
 /// Ilustrasi tanaman virtual bergaya line-art Calm Slate Blue (sesuai mockup)
 /// dengan transisi halus 450ms antara state Healthy dan Wilted (Gentle Recovery).

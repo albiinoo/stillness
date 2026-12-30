@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 
 /// Kartu Weekly Consistency (grafik batang Mon–Sun + persentase konsistensi)
 /// selaras dengan layar Mindfulness Garden di Figma Calm Blue.

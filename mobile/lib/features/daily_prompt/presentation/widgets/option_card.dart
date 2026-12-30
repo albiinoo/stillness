@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/domain/models/prompt.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../../core/domain/models/prompt.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 
 /// Kartu opsi jawaban A/B/C/D (tinggi minimal 56dp >= 48dp) sesuai Figma `OptionCard`.
 class OptionCard extends StatelessWidget {
