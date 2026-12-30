@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:stillness/core/storage/local_store.dart';
 import 'package:stillness/features/crisis_support/presentation/crisis_bottom_sheet.dart';
+import 'package:stillness/features/daily_prompt/data/daily_prompt_repository.dart';
 import 'package:stillness/features/daily_prompt/presentation/daily_prompt_screen.dart';
 import 'package:stillness/features/onboarding/presentation/onboarding_screen.dart';
 
@@ -53,13 +54,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('Hal kecil apa yang bikin kamu tetap jalan hari ini?'),
-        findsOneWidget,
-      );
+      final todayPrompt = DailyPromptRepository(LocalStore(prefs)).getTodayPrompt();
 
-      // Pilih Opsi A
-      await tester.tap(find.text('Secangkir kopi / teh hangat di pagi hari'));
+      expect(find.text(todayPrompt.question), findsOneWidget);
+
+      // Pilih Opsi A dari prompt hari ini (rotasi 30 hari)
+      await tester.tap(find.text(todayPrompt.options.first.label));
       await tester.pumpAndSettle();
 
       // Simpan refleksi

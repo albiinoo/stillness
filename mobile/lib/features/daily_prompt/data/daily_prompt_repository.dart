@@ -5,6 +5,7 @@ import '../../../core/domain/models/garden_state.dart';
 import '../../../core/domain/models/prompt.dart';
 import '../../../core/domain/models/reflection.dart';
 import '../../../core/storage/local_store.dart';
+import 'daily_prompts_bank.dart';
 
 final dailyPromptRepositoryProvider = Provider<DailyPromptRepository>((ref) {
   return DailyPromptRepository(ref.watch(localStoreProvider));
@@ -37,34 +38,19 @@ class DailyPromptRepository {
     return '$y-$m-$d';
   }
 
+  /// Rumus rotasi deterministik 0..29 berbasis tanggal kalender UTC.
+  /// Identik dengan `getPromptDayIndex()` di `backend/src/db/database.js`.
+  static int promptIndexForDate(DateTime date, {int total = 30}) {
+    final utcDay = DateTime.utc(date.year, date.month, date.day);
+    final epochDay = utcDay.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+    return ((epochDay % total) + total) % total;
+  }
+
   Prompt getTodayPrompt({DateTime? now}) {
     final date = now ?? DateTime.now();
     final dateKey = formatDateKey(date);
-    return Prompt(
-      id: 'prompt-$dateKey',
-      dateKey: dateKey,
-      topic: 'Kuliah',
-      question: 'Hal kecil apa yang bikin kamu tetap jalan hari ini?',
-      subtitle: 'Pilih yang paling menggambarkan perasaanmu saat ini',
-      options: const [
-        PromptOption(
-          code: 'A',
-          label: 'Secangkir kopi / teh hangat di pagi hari',
-        ),
-        PromptOption(
-          code: 'B',
-          label: 'Istirahat sejenak dari tugas & kuliah',
-        ),
-        PromptOption(
-          code: 'C',
-          label: 'Obrolan ringan bareng teman / keluarga',
-        ),
-        PromptOption(
-          code: 'D',
-          label: 'Menyelesaikan satu hal kecil hari ini',
-        ),
-      ],
-    );
+    final idx = promptIndexForDate(date, total: kDailyPrompts30.length);
+    return kDailyPrompts30[idx].toPrompt(dateKey);
   }
 
   ReflectionDraft? loadDraft(String todayDateKey) =>
