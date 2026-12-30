@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/storage/local_store.dart';
 import '../data/onboarding_repository.dart';
 import '../domain/onboarding_state.dart';
 
@@ -30,9 +31,14 @@ class OnboardingController extends Notifier<OnboardingState> {
     );
   }
 
-  void randomizeAlias() {
+  Future<void> randomizeAlias() async {
     final repo = ref.read(onboardingRepositoryProvider);
-    state = state.copyWith(aliasName: repo.generateAlias());
+    final nextAlias = repo.generateAlias();
+    final updatedUser = state.currentUser?.copyWith(aliasName: nextAlias);
+    state = state.copyWith(aliasName: nextAlias, currentUser: updatedUser);
+    if (updatedUser != null) {
+      await ref.read(localStoreProvider).saveAnonUser(updatedUser);
+    }
   }
 
   void selectAvatar(int index) {
@@ -49,8 +55,16 @@ class OnboardingController extends Notifier<OnboardingState> {
     state = state.copyWith(selectedTopics: next);
   }
 
-  void setContentWarning(bool enabled) {
-    state = state.copyWith(contentWarningEnabled: enabled);
+  Future<void> setContentWarning(bool enabled) async {
+    final updatedUser =
+        state.currentUser?.copyWith(contentWarningEnabled: enabled);
+    state = state.copyWith(
+      contentWarningEnabled: enabled,
+      currentUser: updatedUser,
+    );
+    if (updatedUser != null) {
+      await ref.read(localStoreProvider).saveAnonUser(updatedUser);
+    }
   }
 
   Future<void> completeOnboarding() async {
