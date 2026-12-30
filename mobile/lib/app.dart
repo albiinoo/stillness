@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'features/daily_prompt/presentation/daily_prompt_controller.dart';
 import 'features/daily_prompt/presentation/daily_prompt_screen.dart';
-import 'features/empathy_wall/presentation/empathy_wall_placeholder.dart';
-import 'features/garden/presentation/garden_placeholder.dart';
+import 'features/empathy_wall/presentation/empathy_wall_screen.dart';
+import 'features/garden/presentation/garden_screen.dart';
 import 'features/journal/presentation/journal_placeholder.dart';
 import 'features/onboarding/presentation/onboarding_screen.dart';
 import 'features/onboarding/presentation/splash_screen.dart';
@@ -87,8 +88,31 @@ class _AppShellState extends ConsumerState<AppShell> {
           index: _currentIndex,
           children: [
             DailyPromptScreen(onNavigateToTab: _goToTab),
-            const EmpathyWallPlaceholder(),
-            const GardenPlaceholder(),
+            EmpathyWallScreen(
+              onShareAnonymously: () {
+                final ctrl =
+                    ref.read(dailyPromptControllerProvider.notifier);
+                final st = ref.read(dailyPromptControllerProvider);
+                if (st.isCompletedToday) {
+                  ctrl.startNewAdditionalReflection(shareToWall: true);
+                } else {
+                  ctrl.setShareToWall(true);
+                }
+                _goToTab(0);
+              },
+            ),
+            GardenScreen(
+              onCarePlantTap: () {
+                final st = ref.read(dailyPromptControllerProvider);
+                if (st.isCompletedToday &&
+                    st.gardenState.health.name == 'wilted') {
+                  ref
+                      .read(dailyPromptControllerProvider.notifier)
+                      .startNewAdditionalReflection();
+                }
+                _goToTab(0);
+              },
+            ),
             const JournalPlaceholder(),
           ],
         ),

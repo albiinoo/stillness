@@ -2,8 +2,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/domain/models/garden_state.dart';
 import '../../../core/domain/models/reflection.dart';
 import '../../../core/moderation/content_guard.dart';
+import '../../../core/storage/local_store.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../data/daily_prompt_repository.dart';
 import '../domain/daily_prompt_state.dart';
@@ -214,16 +216,26 @@ class DailyPromptController extends Notifier<DailyPromptState> {
   }
 
   /// Memungkinkan pengguna menulis refleksi tambahan baru pada hari yang sama.
-  void startNewAdditionalReflection() {
+  void startNewAdditionalReflection({bool shareToWall = false}) {
     state = state.copyWith(
       clientRequestId: _uuid.v4(),
       clearTodayReflection: true,
       clearSelectedOption: true,
       note: '',
-      shareToWall: false,
+      shareToWall: shareToWall,
       clearDraftSavedAt: true,
       clearModerationAlert: true,
       clearInlineError: true,
     );
+  }
+
+  /// Helper demo untuk menguji transisi Gentle Recovery (Healthy <-> Wilted).
+  Future<void> toggleDemoWilted() async {
+    final nextHealth = state.gardenState.health == GardenHealth.healthy
+        ? GardenHealth.wilted
+        : GardenHealth.healthy;
+    final nextGarden = state.gardenState.copyWith(health: nextHealth);
+    await ref.read(localStoreProvider).saveGardenState(nextGarden);
+    state = state.copyWith(gardenState: nextGarden);
   }
 }
