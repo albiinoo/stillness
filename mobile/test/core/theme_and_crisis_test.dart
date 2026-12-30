@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:stillness/core/storage/local_store.dart';
@@ -10,11 +9,10 @@ import 'package:stillness/core/theme/theme_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  GoogleFonts.config.allowRuntimeFetching = false;
 
   group('Midnight Slate Theme & ThemeModeController', () {
     test('AppTheme.dark menggunakan token Midnight Slate yang tenang', () {
-      final dark = AppTheme.dark();
+      final dark = AppTheme.dark(useGoogleFonts: false);
       expect(dark.brightness, Brightness.dark);
       expect(dark.scaffoldBackgroundColor, AppColors.darkCanvas);
       expect(dark.colorScheme.surface, AppColors.darkSurface);

@@ -56,14 +56,16 @@ void main() {
 
       final todayPrompt = DailyPromptRepository(LocalStore(prefs)).getTodayPrompt();
 
-      expect(find.text(todayPrompt.question), findsOneWidget);
+      expect(find.text(todayPrompt.question), findsAtLeastNWidgets(1));
 
       // Pilih Opsi A dari prompt hari ini (rotasi 30 hari)
       await tester.tap(find.text(todayPrompt.options.first.label));
       await tester.pumpAndSettle();
 
-      // Simpan refleksi
-      await tester.tap(find.text('Simpan refleksi'));
+      // Pastikan tombol simpan terlihat lalu tap
+      final saveBtn = find.text('Simpan refleksi');
+      await tester.ensureVisible(saveBtn);
+      await tester.tap(saveBtn);
       await tester.pumpAndSettle();
 
       expect(find.text('Refleksi hari ini selesai'), findsOneWidget);

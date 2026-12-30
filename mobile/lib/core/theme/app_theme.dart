@@ -60,9 +60,12 @@ abstract final class AppTheme {
   }
 
   /// Tema utama Stillness: Calm Blue (Light).
-  static ThemeData light() {
+  static ThemeData light({bool useGoogleFonts = true}) {
+    final baseTheme = ThemeData.light().textTheme;
     final textTheme = _buildTextTheme(
-      GoogleFonts.plusJakartaSansTextTheme(),
+      useGoogleFonts
+          ? GoogleFonts.plusJakartaSansTextTheme(baseTheme)
+          : baseTheme,
       primary: AppColors.textPrimary,
       secondary: AppColors.textSecondary,
     );
@@ -141,9 +144,12 @@ abstract final class AppTheme {
   }
 
   /// Tema tenang opsional untuk malam hari: Midnight Slate (Dark Calm).
-  static ThemeData dark() {
+  static ThemeData dark({bool useGoogleFonts = true}) {
+    final baseTheme = ThemeData.dark().textTheme;
     final textTheme = _buildTextTheme(
-      GoogleFonts.plusJakartaSansTextTheme(ThemeData.dark().textTheme),
+      useGoogleFonts
+          ? GoogleFonts.plusJakartaSansTextTheme(baseTheme)
+          : baseTheme,
       primary: AppColors.darkTextPrimary,
       secondary: AppColors.darkTextSecondary,
     );
