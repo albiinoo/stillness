@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
 import 'features/daily_prompt/presentation/daily_prompt_controller.dart';
 import 'features/daily_prompt/presentation/daily_prompt_screen.dart';
 import 'features/empathy_wall/presentation/empathy_wall_screen.dart';
@@ -13,22 +14,26 @@ import 'features/onboarding/presentation/splash_screen.dart';
 
 enum _EntryStage { splash, onboarding, home }
 
-class StillnessApp extends StatefulWidget {
+class StillnessApp extends ConsumerStatefulWidget {
   const StillnessApp({super.key});
 
   @override
-  State<StillnessApp> createState() => _StillnessAppState();
+  ConsumerState<StillnessApp> createState() => _StillnessAppState();
 }
 
-class _StillnessAppState extends State<StillnessApp> {
+class _StillnessAppState extends ConsumerState<StillnessApp> {
   _EntryStage _stage = _EntryStage.splash;
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = ref.watch(themeModeControllerProvider);
+
     return MaterialApp(
       title: 'Stillness',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: themeMode,
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
         switchInCurve: Curves.easeOut,
@@ -122,10 +127,12 @@ class _AppShellState extends ConsumerState<AppShell> {
         bottomNavigationBar: isKeyboardOpen
             ? null
             : Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.bgSurface,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
                   border: Border(
-                    top: BorderSide(color: AppColors.borderSubtle),
+                    top: BorderSide(
+                      color: Theme.of(context).colorScheme.outline,
+                    ),
                   ),
                 ),
                 child: SafeArea(
@@ -193,7 +200,16 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final textTheme = theme.textTheme;
+    final activeBg =
+        isDark ? AppColors.darkSurfaceMist : AppColors.accentSkyTint;
+    final activeFg =
+        isDark ? AppColors.accentSkySoft : AppColors.ctaPrimary;
+    final inactiveFg =
+        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+
     return InkWell(
       borderRadius: BorderRadius.circular(AppRadius.md),
       onTap: onTap,
@@ -205,7 +221,7 @@ class _NavItem extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isActive ? AppColors.accentSkyTint : Colors.transparent,
+          color: isActive ? activeBg : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Column(
@@ -214,15 +230,13 @@ class _NavItem extends StatelessWidget {
             Icon(
               isActive ? activeIcon : icon,
               size: 20,
-              color:
-                  isActive ? AppColors.ctaPrimary : AppColors.textSecondary,
+              color: isActive ? activeFg : inactiveFg,
             ),
             const SizedBox(height: 2),
             Text(
               label,
               style: textTheme.bodySmall?.copyWith(
-                color:
-                    isActive ? AppColors.ctaPrimary : AppColors.textSecondary,
+                color: isActive ? activeFg : inactiveFg,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
               ),
             ),

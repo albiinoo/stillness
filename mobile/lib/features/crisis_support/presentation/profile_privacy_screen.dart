@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/theme_controller.dart';
 import '../../../core/widgets/gentle_snackbar.dart';
 import '../../../core/widgets/icon_button_48.dart';
 import '../../../core/widgets/stillness_button.dart';
@@ -19,10 +20,19 @@ class ProfilePrivacyScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(onboardingControllerProvider);
     final controller = ref.read(onboardingControllerProvider.notifier);
-    final textTheme = Theme.of(context).textTheme;
+    final themeMode = ref.watch(themeModeControllerProvider);
+    final themeController = ref.read(themeModeControllerProvider.notifier);
+    final isMidnight = themeMode == ThemeMode.dark;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final textTheme = theme.textTheme;
+    final surfaceColor = isDark ? AppColors.darkSurface : AppColors.bgSurface;
+    final mistColor =
+        isDark ? AppColors.darkSurfaceMist : AppColors.bgSurfaceMist;
+    final borderColor = isDark ? AppColors.darkBorder : AppColors.borderSubtle;
 
     return Scaffold(
-      backgroundColor: AppColors.bgCanvas,
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -53,10 +63,10 @@ class ProfilePrivacyScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.bgSurface,
+                        color: surfaceColor,
                         borderRadius: BorderRadius.circular(AppRadius.lg),
-                        border: Border.all(color: AppColors.borderSubtle),
-                        boxShadow: AppTheme.coolCardShadow,
+                        border: Border.all(color: borderColor),
+                        boxShadow: isDark ? const [] : AppTheme.coolCardShadow,
                       ),
                       child: Row(
                         children: [
@@ -116,9 +126,9 @@ class ProfilePrivacyScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.bgSurface,
+                        color: surfaceColor,
                         borderRadius: BorderRadius.circular(AppRadius.lg),
-                        border: Border.all(color: AppColors.borderSubtle),
+                        border: Border.all(color: borderColor),
                       ),
                       child: Column(
                         children: [
@@ -146,23 +156,42 @@ class ProfilePrivacyScreen extends ConsumerWidget {
                               ),
                             ],
                           ),
-                          const Divider(
+                          Divider(
                             height: 24,
-                            color: AppColors.borderSubtle,
+                            color: borderColor,
                           ),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                'Mode Permukaan',
-                                style: textTheme.labelLarge,
-                              ),
-                              Text(
-                                'Calm Blue',
-                                style: textTheme.bodySmall?.copyWith(
-                                  color: AppColors.accentSky,
-                                  fontWeight: FontWeight.w600,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Mode Permukaan',
+                                      style: textTheme.labelLarge,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      isMidnight
+                                          ? 'Midnight Slate (Gelap Tenang)'
+                                          : 'Calm Blue (Terang Lembut)',
+                                      style: textTheme.bodySmall?.copyWith(
+                                        color: isDark
+                                            ? AppColors.accentSkySoft
+                                            : AppColors.accentSky,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
                                 ),
+                              ),
+                              Switch(
+                                value: isMidnight,
+                                onChanged: (enabled) async {
+                                  HapticFeedback.selectionClick();
+                                  await themeController
+                                      .setMidnightSlate(enabled);
+                                },
                               ),
                             ],
                           ),
@@ -190,9 +219,9 @@ class ProfilePrivacyScreen extends ConsumerWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.bgSurfaceMist,
+                        color: mistColor,
                         borderRadius: BorderRadius.circular(AppRadius.lg),
-                        border: Border.all(color: AppColors.borderSubtle),
+                        border: Border.all(color: borderColor),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

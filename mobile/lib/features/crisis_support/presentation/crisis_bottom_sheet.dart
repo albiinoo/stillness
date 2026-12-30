@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/gentle_snackbar.dart';
@@ -17,7 +18,7 @@ Future<void> showCrisisBottomSheet(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: AppColors.bgSurface,
+    backgroundColor: Theme.of(context).colorScheme.surface,
     barrierColor: AppColors.textPrimary.withValues(alpha: 0.42),
     builder: (_) => CrisisBottomSheet(
       empathyLead: empathyLead,
@@ -94,9 +95,51 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
     }
   }
 
+  Future<void> _openCrisisResource(
+    BuildContext context,
+    Map<String, dynamic> item,
+  ) async {
+    final val = (item['contact_value'] as String? ?? '112').trim();
+    final contactType = (item['contact_type'] as String? ?? '').trim();
+    final isPhone = contactType == 'phone' || !val.startsWith('http');
+    final uri = isPhone ? Uri(scheme: 'tel', path: val) : Uri.tryParse(val);
+
+    var launched = false;
+    if (uri != null) {
+      try {
+        launched = await launchUrl(
+          uri,
+          mode: isPhone
+              ? LaunchMode.platformDefault
+              : LaunchMode.externalApplication,
+        );
+      } catch (_) {
+        launched = false;
+      }
+    }
+
+    if (!launched) {
+      await Clipboard.setData(ClipboardData(text: val));
+      if (context.mounted) {
+        showGentleSnackbar(
+          context,
+          message: 'Kontak "$val" berhasil disalin ke clipboard.',
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final textTheme = theme.textTheme;
+    final mistBg =
+        isDark ? AppColors.darkSurfaceMist : AppColors.bgSurfaceMist;
+    final skyBg =
+        isDark ? AppColors.darkSurfaceMist : AppColors.bgSurfaceSky;
+    final handleColor =
+        isDark ? AppColors.darkBorder : AppColors.borderSubtle;
 
     return FutureBuilder<Map<String, dynamic>>(
       future: _dataFuture,
@@ -123,7 +166,7 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
                   width: 38,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.borderSubtle,
+                    color: handleColor,
                     borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                 ),
@@ -179,7 +222,7 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.bgSurfaceMist,
+                      color: mistBg,
                       borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     child: Row(
@@ -206,17 +249,7 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
                         SizedBox(
                           height: AppSpacing.touchMin,
                           child: TextButton(
-                            onPressed: () async {
-                              final val =
-                                  item['contact_value'] as String? ?? '112';
-                              await Clipboard.setData(ClipboardData(text: val));
-                              if (context.mounted) {
-                                showGentleSnackbar(
-                                  context,
-                                  message: 'Kontak "$val" berhasil disalin.',
-                                );
-                              }
-                            },
+                            onPressed: () => _openCrisisResource(context, item),
                             style: TextButton.styleFrom(
                               backgroundColor: AppColors.reportBg,
                               foregroundColor: AppColors.reportText,
@@ -228,7 +261,7 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
                               ),
                             ),
                             child: Text(
-                              item['action_label'] as String? ?? 'Salin',
+                              item['action_label'] as String? ?? 'Buka',
                             ),
                           ),
                         ),
@@ -246,7 +279,7 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.bgSurfaceSky,
+                    color: skyBg,
                     borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Column(
@@ -258,7 +291,9 @@ class _CrisisBottomSheetState extends State<CrisisBottomSheet> {
                           Text(
                             'Grounding 5-4-3-2-1 (1 Menit)',
                             style: textTheme.labelLarge?.copyWith(
-                              color: AppColors.ctaPrimary,
+                              color: isDark
+                                  ? AppColors.accentSkySoft
+                                  : AppColors.ctaPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

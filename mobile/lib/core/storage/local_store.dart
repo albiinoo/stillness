@@ -28,6 +28,7 @@ class LocalStore {
   static const _kGardenState = 'stillness_garden_state_v1';
   static const _kHiddenWallIds = 'stillness_hidden_wall_ids_v1';
   static const _kWallReactions = 'stillness_wall_reactions_v1';
+  static const _kThemeMode = 'stillness_theme_mode_v1';
 
   AnonUser? loadAnonUser() {
     final raw = _prefs.getString(_kAnonUser);
@@ -128,5 +129,11 @@ class LocalStore {
       (key, value) => MapEntry(key, value.toList()),
     );
     await _prefs.setString(_kWallReactions, jsonEncode(serialized));
+  }
+
+  String loadThemeModeName() => _prefs.getString(_kThemeMode) ?? 'light';
+
+  Future<void> saveThemeModeName(String modeName) async {
+    await _prefs.setString(_kThemeMode, modeName);
   }
 }
